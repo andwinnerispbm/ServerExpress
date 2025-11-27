@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- сама приложуха -->
+  <div class="app-wrapper">
+    <div class="app-container">
+      <aside class="sidebar">
+        <h1>Мои Заметки</h1>
+        <button id="newNoteBtn" class="btn-primary">Новая Заметка</button>
+
+        <div class="tags-section">
+          <h3>Теги</h3>
+          <ul id="tagList">
+            <li data-tag="all" class="active">Все</li>
+            <li data-tag="идеи">Идеи</li>
+            <li data-tag="личное">Личное</li>
+            <li data-tag="работа">Работа</li>
+            <li data-tag="список покупок">Список покупок</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Поиск" />
+          <button id="searchBtn" class="search-icon">🔍</button>
+        </div>
+
+        <div class="controls">
+          <select id="sortSelect">
+            <option value="date-desc">По дате (новые)</option>
+            <option value="date-asc">По дате (старые)</option>
+            <option value="title-asc">По названию (А-Я)</option>
+            <option value="title-desc">По названию (Я-А)</option>
+          </select>
+        </div>
+
+        <div id="notesContainer" class="notes-list">
+          <!-- для заметок -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- окошко с созданием окна в которое добавлять заметки -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Создать новую заметку</h2>
+      <form id="noteForm">
+        <input type="hidden" id="noteId" />
+        <input type="text" id="noteTitle" placeholder="Заголовок заметки" required />
+        <textarea id="noteContent" placeholder="Текст заметки"></textarea>
+        <select id="noteTag">
+          <option value="">Выберите тег</option>
+          <option value="идеи">Идеи</option>
+          <option value="личное">Личное</option>
+          <option value="работа">Работа</option>
+          <option value="список покупок">Список покупок</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" id="deleteBtn" class="btn-delete">Удалить</button>
+          <button type="submit" class="btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
